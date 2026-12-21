@@ -19,6 +19,7 @@ import {
   Search,
   Sparkles,
   Tag,
+  Target,
   Trash2,
   UserRound,
   X,
@@ -273,6 +274,7 @@ function TaskMaster({ userId }: { userId: string }) {
           <Link to="/demerits" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><X className="size-4 shrink-0" /> Deméritos</Link>
           <Link to="/investments" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><Zap className="size-4 shrink-0" /> Investimentos</Link>
           <Link to="/weekly-review" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><ListTodo className="size-4 shrink-0" /> Dashboard</Link>
+          <Link to="/goals" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><Target className="size-4 shrink-0" /> Metas anuais</Link>
           <Link to="/library" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><BookOpen className="size-4 shrink-0" /> Biblioteca</Link>
           <Link to="/ufrgs" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><Frown className="size-4 shrink-0" /> UFRGS</Link>
           <Link to="/profile" className="flex shrink-0 items-center justify-center gap-3 rounded-xl px-4 py-2.5 lg:w-full lg:justify-start text-sm font-bold text-slate-600 transition hover:bg-slate-50"><UserRound className="size-4 shrink-0" /> Perfil</Link>

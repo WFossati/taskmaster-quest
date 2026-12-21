@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemeritsRouteImport } from './routes/demerits'
+import { Route as GoalsRouteImport } from './routes/goals'
 import { Route as ImportRouteImport } from './routes/import'
 import { Route as InvestmentsRouteImport } from './routes/investments'
 import { Route as LibraryRouteImport } from './routes/library'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const DemeritsRoute = DemeritsRouteImport.update({
   id: '/demerits',
   path: '/demerits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoalsRoute = GoalsRouteImport.update({
+  id: '/goals',
+  path: '/goals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImportRoute = ImportRouteImport.update({
@@ -68,6 +74,7 @@ const WeeklyReviewRoute = WeeklyReviewRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demerits': typeof DemeritsRoute
+  '/goals': typeof GoalsRoute
   '/import': typeof ImportRoute
   '/investments': typeof InvestmentsRoute
   '/library': typeof LibraryRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demerits': typeof DemeritsRoute
+  '/goals': typeof GoalsRoute
   '/import': typeof ImportRoute
   '/investments': typeof InvestmentsRoute
   '/library': typeof LibraryRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/demerits': typeof DemeritsRoute
+  '/goals': typeof GoalsRoute
   '/import': typeof ImportRoute
   '/investments': typeof InvestmentsRoute
   '/library': typeof LibraryRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/demerits'
+    | '/goals'
     | '/import'
     | '/investments'
     | '/library'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/demerits'
+    | '/goals'
     | '/import'
     | '/investments'
     | '/library'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/demerits'
+    | '/goals'
     | '/import'
     | '/investments'
     | '/library'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DemeritsRoute: typeof DemeritsRoute
+  GoalsRoute: typeof GoalsRoute
   ImportRoute: typeof ImportRoute
   InvestmentsRoute: typeof InvestmentsRoute
   LibraryRoute: typeof LibraryRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/demerits'
       fullPath: '/demerits'
       preLoaderRoute: typeof DemeritsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/goals': {
+      id: '/goals'
+      path: '/goals'
+      fullPath: '/goals'
+      preLoaderRoute: typeof GoalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/import': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DemeritsRoute: DemeritsRoute,
+  GoalsRoute: GoalsRoute,
   ImportRoute: ImportRoute,
   InvestmentsRoute: InvestmentsRoute,
   LibraryRoute: LibraryRoute,
